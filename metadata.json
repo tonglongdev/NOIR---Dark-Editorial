@@ -1,0 +1,6 @@
+{
+  "name": "NOIR",
+  "description": "Official artist website for NOIR — featuring the album AFTER THE SILENCE, interactive audio previews, selected visuals archive, and studio dispatches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

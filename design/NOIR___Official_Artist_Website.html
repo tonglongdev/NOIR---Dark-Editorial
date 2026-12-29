@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR — Official Artist Website</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3370c80e09ad6840===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-black': '#080808',
+        'off-white': '#F1F0EB',
+        'muted-gray': '#777777',
+        'acid-lime': '#D6FF00',
+        'primary': '#D6FF00',
+        'on-primary': '#080808',
+        'secondary': '#1C1B1B',
+        'on-secondary': '#F1F0EB',
+        'surface': '#080808',
+        'on-surface': '#F1F0EB',
+        'surface-container-low': '#111111',
+        'surface-container': '#1C1B1B',
+        'surface-container-high': '#262626',
+        'on-surface-variant': '#929090',
+        'outline': '#474646',
+        'outline-variant': '#262626',
+        'error': '#FF5449',
+        'on-error': '#080808',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '112px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['160px', { lineHeight: '0.88', letterSpacing: '-6px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '0.95', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg': ['72px', { lineHeight: '0.95', letterSpacing: '-2.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg': ['48px', { lineHeight: '1.05', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '1.15', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '1.25', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.2', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'image-zoom': '600ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 26s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-item.is-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #D6FF00;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), opacity 150ms ease;
+      opacity: 0;
+    }
+    .custom-cursor.is-active {
+      opacity: 1;
+    }
+    .custom-cursor.is-hovering {
+      transform: translate(-50%, -50%) scale(2.2);
+      background-color: rgba(214, 255, 0, 0.14);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee { animation: none; }
+      .reveal-item { opacity: 1; transform: none; transition: none; }
+      .custom-cursor { display: none; }
+    }
+    @media (pointer: coarse) {
+      .custom-cursor { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Custom Cursor Concept (Desktop Pointer Only) -->
+  <div id="noir-cursor" class="custom-cursor" aria-hidden="true"></div>
+
+  <!-- Subtle Film Grain Canvas Overlay -->
+  <canvas id="film-grain" class="fixed inset-0 w-full h-full pointer-events-none z-40 opacity-5" aria-hidden="true"></canvas>
+
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface relative">
+
+    <!-- 1. NAVIGATION -->
+    <header class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-screen-2xl mx-auto px-gutter-lg md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#home" class="font-display text-headline-md text-on-surface tracking-tighter uppercase hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="headline-md">NOIR</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-gutter-lg md:gap-gutter-2xl">
+          <a href="#home" class="font-label text-label-lg text-primary uppercase transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">HOME</span>
+          </a>
+          <a href="#music" class="font-label text-label-lg text-on-surface hover:text-primary uppercase transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">MUSIC</span>
+          </a>
+          <a href="#visuals" class="font-label text-label-lg text-on-surface hover:text-primary uppercase transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">VISUALS</span>
+          </a>
+          <a href="#about" class="font-label text-label-lg text-on-surface hover:text-primary uppercase transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">ABOUT</span>
+          </a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">LDN // STUDIO ACTIVE</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section id="home" class="relative min-h-screen flex flex-col justify-between px-gutter-lg md:px-page-margin pt-gutter-xl pb-gutter-2xl overflow-hidden border-b border-outline-variant">
+        <!-- Floating Top Metadata Row -->
+        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-baseline max-w-screen-2xl mx-auto w-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">INDEPENDENT ARTIST</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase sm:text-center">BASED IN LONDON</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase sm:text-right">NEW ERA 2026</span>
+        </div>
+
+        <!-- Asymmetrical Editorial Portrait + Monumental NOIR Wordmark -->
+        <div class="relative z-10 max-w-screen-2xl mx-auto w-full my-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-xl order-2 lg:order-1">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase select-none">NOIR</h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-md text-pretty">
+              Sub-bass architecture, industrial percussion, and nocturnal soundscapes sculpted in East London.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#music" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-primary text-on-primary font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">EXPLORE THE NEW ALBUM</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="relative border border-outline-variant bg-surface-container-low overflow-hidden aspect-[3/4] max-h-[680px] w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1AvrR63Z_8jI3e_vB2QbJchjSVI2djvsuKQiAzzEay6kS6kGObMNOvuCWfjMdHuJKpRcsRDSehTSWrCwgelXAXxv8CbCPnnuz42dTOjzbJzAvpOFvVM7AhKcuM0lgMULZ9w5aUBa-EaMrIT8xmowvBBWVvz-HgGgdxsrMrUbUqg5uP0BJd8NKYco--eshRke018wMVd1PMDZmqW8RoyP9YgfPJX-Or8YyTuZpceWsrIfM2nM8EEiy" alt="NOIR black and white editorial studio portrait" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom hover:scale-105" data-stitch-original-src="f13250ea21eb1a4f===../../images/hero_portrait.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">ARCHIVE // PORTRAIT 01</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">51.5074° N, 0.1278° W</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE STRIP -->
+      <div class="border-b border-outline-variant bg-surface-container-low py-gutter-md overflow-hidden" aria-label="Release ticker">
+        <div class="animate-marquee">
+          <div class="flex items-center gap-gutter-xl px-gutter-lg whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary uppercase">AFTER THE SILENCE</span>
+            <span class="font-label text-label-lg text-on-surface-variant" aria-hidden="true">//</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase">OUT 12.12.2026</span>
+            <span class="font-label text-label-lg text-on-surface-variant" aria-hidden="true">//</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase">11 TRACKS</span>
+            <span class="font-label text-label-lg text-on-surface-variant" aria-hidden="true">//</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase">INDEPENDENT LONDON LABEL</span>
+            <span class="font-label text-label-lg text-on-surface-variant" aria-hidden="true">//</span>
+          </div>
+          <div class="flex items-center gap-gutter-xl px-gutter-lg whitespace-nowrap" aria-hidden="true">
+            <span class="font-label text-label-lg text-primary uppercase">AFTER THE SILENCE</span>
+            <span class="font-label text-label-lg text-on-surface-variant">//</span>
+            <span class="font-label text-label-lg text-on-surface uppercase">OUT 12.12.2026</span>
+            <span class="font-label text-label-lg text-on-surface-variant">//</span>
+            <span class="font-label text-label-lg text-on-surface uppercase">11 TRACKS</span>
+            <span class="font-label text-label-lg text-on-surface-variant">//</span>
+            <span class="font-label text-label-lg text-on-surface uppercase">INDEPENDENT LONDON LABEL</span>
+            <span class="font-label text-label-lg text-on-surface-variant">//</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. LATEST RELEASE -->
+      <section id="music" class="py-section px-gutter-lg md:px-page-margin border-b border-outline-variant">
+        <div class="max-w-screen-2xl mx-auto">
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-md mb-gutter-2xl reveal-item">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">01 // LATEST RELEASE</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tabular-nums">CAT. NOIR-004LP</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+            <!-- Experimental Album Artwork -->
+            <div class="lg:col-span-6 reveal-item">
+              <div class="border border-outline-variant bg-surface-container-low overflow-hidden aspect-square">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfex6rJoQFEAM8kgG8bPEKahEbO69GDFfcD6bYu8TQc5oLxc-VU7e2LqqOrJKMyRXULPNBVnqcjvbPDHp1wMGaQAYwYQw0R2yIZeeluRUpz2_PIyisj774go7YjHaaPONqsMBQVsJ0jCghAOHETy2NMBFBE8MdV0Z8jUpq4l4PWDpKTxVrhJzivWY8R1s5Sn9DrYRMTzdOUUAucoAMSLWWTWyPVU7ueePUHNWd5ukBoGXcgw8h" alt="AFTER THE SILENCE experimental album artwork" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom hover:scale-105" data-stitch-original-src="6bb73bf16eff3531===../../images/album_cover.jpg">
+              </div>
+            </div>
+
+            <!-- Release Typography & Controls -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-xl reveal-item">
+              <div class="flex flex-col gap-gutter-md">
+                <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase text-balance">
+                  AFTER THE SILENCE
+                </h2>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                  Eleven compositions recorded between midnight and first light on modular hardware, bowed metal, and quarter-inch magnetic tape.
+                </p>
+              </div>
+
+              <!-- Key Release Metadata -->
+              <div class="grid grid-cols-2 border-y border-outline-variant py-gutter-lg gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">RELEASE DATE</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">12.12.2026</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">FORMAT</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary tabular-nums">11 TRACKS</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <!-- COMPONENT: button-with-icon -->
+                <button id="listen-now-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md bg-primary text-on-primary font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-lg">LISTEN NOW</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <button id="view-details-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-expanded="false" aria-controls="album-tracklist" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-transparent text-on-surface border border-outline font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">VIEW DETAILS</span>
+                </button>
+              </div>
+
+              <!-- Progressive Disclosure Tracklist (Hidden by default) -->
+              <div id="album-tracklist" hidden class="border border-outline-variant bg-surface-container-low p-gutter-lg">
+                <div class="flex items-center justify-between pb-gutter-sm mb-gutter-sm border-b border-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">TRACKLIST // 44:18</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">180G VINYL &amp; DIGITAL</span>
+                </div>
+                <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-xl gap-y-gutter-xs font-label text-label-sm text-on-surface tabular-nums">
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>01. STATIC PRELUDE</span><span class="text-on-surface-variant">03:12</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>02. THAMES FOG</span><span class="text-on-surface-variant">04:40</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>03. GLASS FREQUENCY</span><span class="text-on-surface-variant">03:55</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>04. CONCRETE ECHOES</span><span class="text-on-surface-variant">05:14</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>05. SUB-ZERO</span><span class="text-on-surface-variant">03:48</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>06. NIGHT BUS 24</span><span class="text-on-surface-variant">04:06</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>07. OBSIDIAN PULSE</span><span class="text-on-surface-variant">04:22</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>08. UNEXPLAINED</span><span class="text-on-surface-variant">03:39</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>09. MONOLITH</span><span class="text-on-surface-variant">04:51</span></li>
+                  <li class="flex justify-between py-gutter-xs border-b border-outline-variant/50"><span>10. TAPE DECAY</span><span class="text-on-surface-variant">02:57</span></li>
+                  <li class="flex justify-between py-gutter-xs"><span>11. AFTER THE SILENCE</span><span class="text-on-surface-variant">03:34</span></li>
+                </ol>
+              </div>
+
+              <!-- Live Audio Status Banner (Toggled by LISTEN NOW) -->
+              <div id="audio-status" hidden class="flex items-center justify-between border border-primary bg-surface-container px-gutter-lg py-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-block w-2 h-2 bg-primary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">PREVIEWING: 04. CONCRETE ECHOES</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tabular-nums">01:14 / 05:14</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SELECTED VISUALS -->
+      <section id="visuals" class="py-section px-gutter-lg md:px-page-margin border-b border-outline-variant">
+        <div class="max-w-screen-2xl mx-auto">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg mb-gutter-2xl reveal-item">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">02 // ARCHIVE</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">
+                SELECTED VISUALS
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+              35mm stills, warehouse performance films, and late-night studio documentation.
+            </p>
+          </div>
+
+          <!-- Asymmetric Editorial Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Large Widescreen Music Video Card (7 cols) -->
+            <div class="lg:col-span-7 reveal-item">
+              <!-- COMPONENT: card-interactive -->
+              <a href="#visual-film" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-surface-container-low border border-outline-variant rounded-none transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <div class="aspect-video bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLJbWhQKzHJRO3-5SrsefDQCLDGoSDht7rhpkXCZt0YnyUSVmepfoqVfeEWpq73IYBSYO0mmYmFve5fHJXm3tVC-Llk_9FqplgL04FCuNp1p2xis5iiouqurBkAuWGRoCCdDap6KyywzF8Jyncn46XgJ9Ml59kqDwLgMcRd2gD749fpjSZxKS4TfkpTA_As9z2ocfEyTvML6NguHtMd-c7vrRQMmx4VW68J9Gsl6KxmeDjmLj7Ww" alt="Concrete Echoes music video still inside brutalist warehouse" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="d77560b996371327===../../images/visual_video.jpg">
+                </div>
+                <header class="p-gutter-lg flex items-center justify-between gap-gutter-md border-t border-outline-variant">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">CONCRETE ECHOES</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">MUSIC VIDEO // 04:12</span>
+                </header>
+              </a>
+            </div>
+
+            <!-- Tall Fashion Editorial Portrait Card (5 cols) -->
+            <div class="lg:col-span-5 reveal-item">
+              <!-- COMPONENT: card-interactive -->
+              <a href="#visual-editorial" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-surface-container-low border border-outline-variant rounded-none transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <div class="aspect-[3/4] bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_KIBRGT_ov6V7S8ea3e23GrehkxPDuKN1WHNktM4x9E5x7NG1aldS30FpU5XeehhpaaSXRQ-wRbKcOEfOvp4-Br8O9flWRBK5QyuUuFi35stC0EsEILqh8Tow1phGtmXWuidNFYfmV3wdZGFGPdoXBv8pXhM3RZ3l7Sl5lVRhB_2Lmp-879opMxuCP2sD2ujl9hs9973Q1ArvR-hcL7qOj6U6fRDitDYfP48CrNZ1VKfsESiu" alt="NOIR monochrome fashion editorial photograph in London" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="146a50e85058311e===../../images/visual_photo.jpg">
+                </div>
+                <header class="p-gutter-lg flex items-center justify-between gap-gutter-md border-t border-outline-variant">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">THAMES BRUTALISM</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">35MM</span>
+                </header>
+              </a>
+            </div>
+
+            <!-- Offset Behind-the-Scenes Studio Card (8 cols, offset 2 cols on desktop) -->
+            <div class="lg:col-span-8 lg:col-start-3 reveal-item">
+              <!-- COMPONENT: card-interactive -->
+              <a href="#visual-bts" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-surface-container-low border border-outline-variant rounded-none transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <div class="aspect-[4/3] bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwGAzLcv5rKDeFaS6YRsFp1xmY7fqGGB1cZy_bV90drSfGCnLnGdEJLNSdyGjb3lK6x8B8brvO6bFerd9c9dfEw01DUEplTvnm9LrWSPwwe1i5JWVDMVFfbUH9gP8ioviQPZiO2ulHA9LPctIOcboaQSaY87fletbop6nqvYfczwfFxhuwC-O-cxe302XFTR3nqkaSiobKoe2cXhejgMOSW5nAwXhonXN471ALzEuaM34S-1E" alt="Behind the scenes inside London analog recording studio" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="b997f2808001e2d3===../../images/visual_bts.jpg">
+                </div>
+                <header class="p-gutter-lg flex items-center justify-between gap-gutter-md border-t border-outline-variant">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">HACKNEY TAPE SESSIONS</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">BEHIND THE SCENES // 2026</span>
+                </header>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ABOUT THE ARTIST -->
+      <section id="about" class="py-section px-gutter-lg md:px-page-margin border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-screen-2xl mx-auto">
+          <div class="mb-gutter-2xl reveal-item">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">03 // ABOUT THE ARTIST</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+            <!-- Oversized Quote & Bio Column (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-2xl reveal-item">
+              <blockquote data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                “I make music for the things we cannot explain.”
+              </blockquote>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl pt-gutter-lg border-t border-outline-variant">
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  Working outside conventional genre boundaries, NOIR merges raw analog synthesis, field recordings from London’s industrial corridors, and austere vocal fragments.
+                </p>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  Every release is conceived as a complete visual and sonic object—stripped of ornament, built for dark rooms, and pressed independently.
+                </p>
+              </div>
+            </div>
+
+            <!-- Editorial Portrait Column (5 cols) -->
+            <div class="lg:col-span-5 reveal-item">
+              <div class="border border-outline-variant bg-surface overflow-hidden aspect-[3/4]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_Ty1Ry0RKDfYBC4wa6ocQcw2Wu1-vzW3viacpXPsUYa-CCQjQiqZ8a-3ICh7ji1IBiT7ygsQdq0k8rIyS3XKRNZezBwGBuZ6cBclhqpEk0tTWs1XCTnPPTUS89nz3OSSTta2b6sWzopJDpzMEh9dACJKXi_D94XA9h6Y5N1JKK7mw95aJLbYesNUlu1I1zv_oGq3cwxQadqXTykBv5FzOsIw5XK4HRi4ufVxm8gA90DKuuZpKDqMxFw" alt="Intimate black and white profile portrait of NOIR" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom hover:scale-105" data-stitch-original-src="3f87d7e76bd1d246===../../images/about_portrait.jpg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. NEWSLETTER / FOOTER -->
+    <footer class="py-gutter-2xl px-gutter-lg md:px-page-margin bg-surface">
+      <div class="max-w-screen-2xl mx-auto flex flex-col gap-gutter-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-end pb-gutter-2xl border-b border-outline-variant">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">DISPATCHES // PRIVATE LIST</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">
+              JOIN THE TRANSMISSION
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+              Receive direct notice on vinyl pressings, unannounced London performances, and film screenings.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <form id="newsletter-form" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-md">
+              <div class="flex-1">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">EMAIL ADDRESS</span>
+                  <input id="newsletter-email" type="email" required placeholder="ENTER YOUR EMAIL" inputmode="email" class="w-full bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant font-label text-label-lg px-gutter-md py-gutter-md rounded-none focus:outline-none focus:border-primary focus:ring-0 transition-colors duration-state-change">
+                </label>
+              </div>
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-primary text-on-primary font-label text-label-lg uppercase tracking-widest rounded-none transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">SUBSCRIBE</span>
+              </button>
+            </form>
+            <p id="newsletter-feedback" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase mt-gutter-sm">
+              TRANSMISSION CONFIRMED. YOU ARE ON THE LIST.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-xl">
+            <a href="#instagram" class="font-label text-label-lg text-on-surface hover:text-primary uppercase transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">INSTAGRAM</span>
+            </a>
+            <a href="#youtube" class="font-label text-label-lg text-on-surface hover:text-primary uppercase transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">YOUTUBE</span>
+            </a>
+            <a href="#spotify" class="font-label text-label-lg text-on-surface hover:text-primary uppercase transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">SPOTIFY</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">© 2026 NOIR // INDEPENDENT RECORDING</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Subtle film grain texture on canvas
+      var canvas = document.getElementById('film-grain');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        canvas.width = 160;
+        canvas.height = 160;
+        var img = ctx.createImageData(160, 160);
+        for (var i = 0; i < img.data.length; i += 4) {
+          var v = Math.floor(Math.random() * 255);
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = 32;
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+
+      // Custom cursor concept for desktop pointers
+      var cursor = document.getElementById('noir-cursor');
+      if (cursor && window.matchMedia('(pointer: fine)').matches) {
+        document.addEventListener('mousemove', function (e) {
+          cursor.classList.add('is-active');
+          cursor.style.left = e.clientX + 'px';
+          cursor.style.top = e.clientY + 'px';
+        });
+        document.addEventListener('mouseleave', function () {
+          cursor.classList.remove('is-active');
+        });
+        var interactives = document.querySelectorAll('a, button, input');
+        interactives.forEach(function (el) {
+          el.addEventListener('mouseenter', function () { cursor.classList.add('is-hovering'); });
+          el.addEventListener('mouseleave', function () { cursor.classList.remove('is-hovering'); });
+        });
+      }
+
+      // Subtle text/section reveal on scroll
+      var reveals = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Interactive album controls
+      var detailsBtn = document.getElementById('view-details-btn');
+      var tracklist = document.getElementById('album-tracklist');
+      if (detailsBtn && tracklist) {
+        detailsBtn.addEventListener('click', function () {
+          var isHidden = tracklist.hasAttribute('hidden');
+          if (isHidden) {
+            tracklist.removeAttribute('hidden');
+            detailsBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            tracklist.setAttribute('hidden', '');
+            detailsBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var listenBtn = document.getElementById('listen-now-btn');
+      var audioStatus = document.getElementById('audio-status');
+      if (listenBtn && audioStatus) {
+        listenBtn.addEventListener('click', function () {
+          if (audioStatus.hasAttribute('hidden')) {
+            audioStatus.removeAttribute('hidden');
+          } else {
+            audioStatus.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      // Newsletter form confirmation
+      var form = document.getElementById('newsletter-form');
+      var emailInput = document.getElementById('newsletter-email');
+      var feedback = document.getElementById('newsletter-feedback');
+      if (form && emailInput && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (emailInput.value.trim() !== '') {
+            feedback.removeAttribute('hidden');
+            emailInput.value = '';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
